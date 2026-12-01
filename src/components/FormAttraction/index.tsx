@@ -23,6 +23,7 @@ import FileUploadMultiple from "../FileUploadMultiple";
 import ScheduleForm, { ScheduleData } from "../ScheduleForm";
 import MultiSelectCategories from "../MultiSelectCategories";
 import MultiSelectTags from "../MultiSelectTags";
+import AttractionTrailFile from "../AttractionTrailFile";
 import { CategoryType } from "../../enums/CategoryType";
 import { TagType } from "../../enums/TagType";
 
@@ -36,7 +37,7 @@ import {
   BackButton,
   SaveButton,
 } from "./styles";
-import { AttractionFormData } from "../../types/Attraction";
+import { AttractionFormData, TrailSummary } from "../../types/Attraction";
 import { DIFICULTY_OPTIONS } from "../../enums/Dificulty";
 
 interface FormAttractionData {
@@ -61,12 +62,15 @@ interface FormAttractionProps {
   initialData?: AttractionFormData;
   method: "edit" | "add";
   url: string;
+  /** Id da atração na edição; habilita o envio do arquivo da trilha. */
+  attractionId?: string;
 }
 
 const FormAttraction: React.FC<FormAttractionProps> = ({
   initialData,
   method,
   url,
+  attractionId,
 }) => {
   const { addToast } = useToast();
   const formRef = useRef<FormHandles>(null);
@@ -84,6 +88,38 @@ const FormAttraction: React.FC<FormAttractionProps> = ({
       setSchedules(mappedSchedules);
     }
   }, [initialData]);
+
+  // A API só manda os campos trail* depois do PR de KMZ; sem eles a etapa
+  // fica escondida.
+  const supportsTrailFile =
+    method === "edit" &&
+    Boolean(attractionId) &&
+    !!initialData &&
+    Object.prototype.hasOwnProperty.call(initialData, "trailFile");
+
+  const applyTrailSummary = useCallback(
+    (summary: TrailSummary) => {
+      if (summary.distanceMeters > 0) {
+        formRef.current?.setFieldValue(
+          "distance",
+          Math.round(summary.distanceMeters)
+        );
+      }
+      if (summary.elevationGainMeters && summary.elevationGainMeters > 0) {
+        formRef.current?.setFieldValue(
+          "elevationGain",
+          Math.round(summary.elevationGainMeters)
+        );
+      }
+      addToast({
+        type: "info",
+        title: "Campos preenchidos",
+        description:
+          'Distância e elevação vieram da trilha. Clique em "Atualizar Atração" para salvar.',
+      });
+    },
+    [addToast]
+  );
 
   const handleSubmit = useCallback(
     async (data: FormAttractionData) => {
@@ -417,6 +453,20 @@ const FormAttraction: React.FC<FormAttractionProps> = ({
             />
           </StepContent>
         </FormStep>
+
+        {supportsTrailFile ? (
+          <FormStep>
+            <StepNumber>12</StepNumber>
+            <StepContent>
+              <StepTitle>Trilha (arquivo KMZ/KML)</StepTitle>
+              <AttractionTrailFile
+                attractionId={attractionId}
+                initialData={initialData}
+                onApplySummary={applyTrailSummary}
+              />
+            </StepContent>
+          </FormStep>
+        ) : null}
 
         <FormActions>
           <BackButton type="button" onClick={() => navigate("/atracoes")}>

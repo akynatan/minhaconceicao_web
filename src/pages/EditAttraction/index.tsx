@@ -104,6 +104,7 @@ const EditAttraction: React.FC = () => {
           <FormAttraction
             url={`/attractions/${id}`}
             method="edit"
+            attractionId={id}
             initialData={attraction}
           />
         </Content>
