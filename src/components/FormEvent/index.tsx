@@ -37,6 +37,7 @@ interface FormEventSubmit {
   name: string;
   description: string;
   date: string;
+  endDate?: string;
   location: string;
   address: string;
   latitude?: string | number;
@@ -58,6 +59,19 @@ const FormEvent: React.FC<FormEventProps> = ({ initialData, method, url }) => {
           name: Yup.string().required("Nome obrigatório"),
           description: Yup.string().required("Descrição obrigatória"),
           date: Yup.string().required("Data obrigatória"),
+          endDate: Yup.string()
+            .notRequired()
+            .test(
+              "end-after-start",
+              "O término deve ser igual ou depois do início",
+              (value, context) => {
+                if (!value || !context.parent.date) return true;
+                return (
+                  new Date(value).getTime() >=
+                  new Date(context.parent.date).getTime()
+                );
+              }
+            ),
           location: Yup.string().required("Local obrigatório"),
           address: Yup.string().required("Endereço obrigatório"),
           latitude: Yup.string(),
@@ -72,6 +86,7 @@ const FormEvent: React.FC<FormEventProps> = ({ initialData, method, url }) => {
           name: data.name,
           description: data.description,
           date: data.date ? new Date(data.date).toISOString() : undefined,
+          endDate: data.endDate ? new Date(data.endDate).toISOString() : null,
           location: data.location,
           address: data.address,
           latitude: data.latitude ? Number(data.latitude) : undefined,
@@ -132,6 +147,12 @@ const FormEvent: React.FC<FormEventProps> = ({ initialData, method, url }) => {
               type="datetime-local"
               icon={FiCalendar}
               placeholder="Data"
+            />
+            <Input
+              name="endDate"
+              type="datetime-local"
+              icon={FiCalendar}
+              placeholder="Término (opcional, para eventos de mais de um dia)"
             />
             <Textarea
               name="description"
