@@ -184,3 +184,22 @@ export const RichTextContainer = styled.div`
     border-bottom: none;
   }
 `;
+
+export const FieldLabel = styled.label`
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+  margin: 16px 0 8px;
+
+  &:first-of-type {
+    margin-top: 0;
+  }
+`;
+
+export const StepHint = styled.p`
+  font-size: 14px;
+  color: #666666;
+  margin: 0 0 12px;
+  line-height: 1.4;
+`;
