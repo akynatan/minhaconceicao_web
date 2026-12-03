@@ -51,6 +51,26 @@ const EditAttraction: React.FC = () => {
               attractionData.tags?.map((item: any) =>
                 typeof item === "string" ? item : item.tagId
               ) || [],
+            placeToEatIds:
+              attractionData.placesToEat?.map(
+                (item: { placeToEatId: string }) => item.placeToEatId
+              ) || [],
+            placeToSleepIds:
+              attractionData.placesToSleep?.map(
+                (item: { placeToSleepId: string }) => item.placeToSleepId
+              ) || [],
+            guideIds:
+              attractionData.guides?.map(
+                (item: { guideId: string }) => item.guideId
+              ) || [],
+            producerIds:
+              attractionData.producers?.map(
+                (item: { producerId: string }) => item.producerId
+              ) || [],
+            artisanIds:
+              attractionData.artisans?.map(
+                (item: { artisanId: string }) => item.artisanId
+              ) || [],
           };
 
           setAttraction(mappedData);

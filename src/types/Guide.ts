@@ -10,6 +10,9 @@ export interface Guide {
   specialties?: string;
   photo?: string;
   photoUrl?: string;
+  address?: string;
+  latitude?: number | null;
+  longitude?: number | null;
   isActive: boolean;
   attractions?: {
     id: string;
@@ -31,6 +34,9 @@ export interface CreateGuideData {
   experience?: string;
   specialties?: string;
   photo?: string;
+  address?: string;
+  latitude?: number | null;
+  longitude?: number | null;
   attractions?: string[];
 }
 

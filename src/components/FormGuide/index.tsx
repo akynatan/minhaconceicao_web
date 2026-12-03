@@ -7,6 +7,7 @@ import {
   FiArrowLeft,
   FiSave,
   FiAward,
+  FiMapPin,
 } from "react-icons/fi";
 import { FormHandles } from "@unform/core";
 import { Form } from "@unform/web";
@@ -83,6 +84,17 @@ const FormGuide: React.FC<FormGuideProps> = ({ initialData, method, url }) => {
           experience: Yup.string(),
           specialties: Yup.string(),
           photo: Yup.string(),
+          address: Yup.string(),
+          latitude: Yup.number()
+            .transform((value, originalValue) =>
+              originalValue === "" || originalValue == null ? null : value
+            )
+            .nullable(),
+          longitude: Yup.number()
+            .transform((value, originalValue) =>
+              originalValue === "" || originalValue == null ? null : value
+            )
+            .nullable(),
           attractions: Yup.array(),
         });
 
@@ -99,6 +111,13 @@ const FormGuide: React.FC<FormGuideProps> = ({ initialData, method, url }) => {
           experience: formDataWithAttractions.experience,
           specialties: formDataWithAttractions.specialties,
           photo: formDataWithAttractions.photo,
+          address: formDataWithAttractions.address,
+          latitude: formDataWithAttractions.latitude
+            ? Number(formDataWithAttractions.latitude)
+            : null,
+          longitude: formDataWithAttractions.longitude
+            ? Number(formDataWithAttractions.longitude)
+            : null,
           attractions: formDataWithAttractions.attractions,
         };
 
@@ -212,6 +231,34 @@ const FormGuide: React.FC<FormGuideProps> = ({ initialData, method, url }) => {
         <FormStep>
           <StepNumber>4</StepNumber>
           <StepContent>
+            <StepTitle>Localização</StepTitle>
+            <Input
+              name="address"
+              icon={FiMapPin}
+              placeholder="Endereço (opcional)"
+            />
+            <div className="form-flex">
+              <Input
+                name="latitude"
+                type="number"
+                icon={FiMapPin}
+                placeholder="Latitude (opcional)"
+                step="any"
+              />
+              <Input
+                name="longitude"
+                type="number"
+                icon={FiMapPin}
+                placeholder="Longitude (opcional)"
+                step="any"
+              />
+            </div>
+          </StepContent>
+        </FormStep>
+
+        <FormStep>
+          <StepNumber>5</StepNumber>
+          <StepContent>
             <StepTitle>Atrações que Trabalha</StepTitle>
             <MultiSelectAttractions
               name="attractions"
@@ -221,7 +268,7 @@ const FormGuide: React.FC<FormGuideProps> = ({ initialData, method, url }) => {
         </FormStep>
 
         <FormStep>
-          <StepNumber>5</StepNumber>
+          <StepNumber>6</StepNumber>
           <StepContent>
             <StepTitle>Foto do Guia</StepTitle>
             <FileUpload
