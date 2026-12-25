@@ -126,6 +126,11 @@ export interface Attraction extends AttractionTrailFields {
   categoryId: string;
   category: Category;
   categories?: AttractionCategoryRelation[];
+  placesToEat?: { placeToEatId: string }[];
+  placesToSleep?: { placeToSleepId: string }[];
+  guides?: { guideId: string }[];
+  producers?: { producerId: string }[];
+  artisans?: { artisanId: string }[];
   createdAt: Date;
   updatedAt: Date;
   deletedAt?: Date;
@@ -135,6 +140,11 @@ export interface AttractionFormData
   extends Omit<Attraction, "categories" | "tags"> {
   categories?: string[];
   tags?: string[];
+  placeToEatIds?: string[];
+  placeToSleepIds?: string[];
+  guideIds?: string[];
+  producerIds?: string[];
+  artisanIds?: string[];
 }
 
 export interface CreateAttractionData {

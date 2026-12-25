@@ -23,6 +23,7 @@ import FileUploadMultiple from "../FileUploadMultiple";
 import ScheduleForm, { ScheduleData } from "../ScheduleForm";
 import MultiSelectCategories from "../MultiSelectCategories";
 import MultiSelectTags from "../MultiSelectTags";
+import MultiSelectSearch from "../MultiSelectSearch";
 import AttractionTrailFile from "../AttractionTrailFile";
 import { CategoryType } from "../../enums/CategoryType";
 import { TagType } from "../../enums/TagType";
@@ -36,6 +37,8 @@ import {
   FormActions,
   BackButton,
   SaveButton,
+  FieldLabel,
+  StepHint,
 } from "./styles";
 import { AttractionFormData, TrailSummary } from "../../types/Attraction";
 import { DIFICULTY_OPTIONS } from "../../enums/Dificulty";
@@ -56,6 +59,11 @@ interface FormAttractionData {
   stampImage?: string | null;
   images: string[];
   schedules: ScheduleData[];
+  placeToEatIds?: string[];
+  placeToSleepIds?: string[];
+  guideIds?: string[];
+  producerIds?: string[];
+  artisanIds?: string[];
 }
 
 interface FormAttractionProps {
@@ -192,6 +200,11 @@ const FormAttraction: React.FC<FormAttractionProps> = ({
           stampImage: Yup.string().nullable(),
           images: Yup.array(),
           schedules: Yup.array(),
+          placeToEatIds: Yup.array().of(Yup.string()),
+          placeToSleepIds: Yup.array().of(Yup.string()),
+          guideIds: Yup.array().of(Yup.string()),
+          producerIds: Yup.array().of(Yup.string()),
+          artisanIds: Yup.array().of(Yup.string()),
         });
 
         await schema.validate(formDataWithSchedules, {
@@ -221,6 +234,11 @@ const FormAttraction: React.FC<FormAttractionProps> = ({
               : formDataWithSchedules.stampImage,
           images: formDataWithSchedules.images,
           schedules: formDataWithSchedules.schedules,
+          placeToEatIds: formDataWithSchedules.placeToEatIds || [],
+          placeToSleepIds: formDataWithSchedules.placeToSleepIds || [],
+          guideIds: formDataWithSchedules.guideIds || [],
+          producerIds: formDataWithSchedules.producerIds || [],
+          artisanIds: formDataWithSchedules.artisanIds || [],
         };
 
         const methods = {
@@ -330,6 +348,77 @@ const FormAttraction: React.FC<FormAttractionProps> = ({
                 placeholder="Elevação (metros) - opcional"
               />
             </div>
+          </StepContent>
+        </FormStep>
+
+
+        <FormStep>
+          <StepNumber>4</StepNumber>
+          <StepContent>
+            <StepTitle>Lugares próximos</StepTitle>
+            <StepHint>
+              Associe restaurantes, pousadas, guias, produtores e artesãos
+              próximos desta atração. Eles aparecem nas abas da ficha no
+              aplicativo.
+            </StepHint>
+            <FieldLabel>Onde comer (restaurantes)</FieldLabel>
+            <MultiSelectSearch
+              name="placeToEatIds"
+              endpoint="/places-to-eat?isActive=true"
+              placeholder="Selecione os restaurantes próximos"
+              emptyMessage="Nenhum restaurante disponível"
+              loadingMessage="Carregando restaurantes..."
+              errorDescription="Erro ao carregar restaurantes"
+              selectedLabel={(count) =>
+                `${count} restaurante(s) selecionado(s)`
+              }
+            />
+            <FieldLabel>Onde dormir (pousadas)</FieldLabel>
+            <MultiSelectSearch
+              name="placeToSleepIds"
+              endpoint="/places-to-sleep?isActive=true"
+              placeholder="Selecione as pousadas próximas"
+              emptyMessage="Nenhuma pousada disponível"
+              loadingMessage="Carregando pousadas..."
+              errorDescription="Erro ao carregar pousadas"
+              selectedLabel={(count) =>
+                `${count} pousada(s) selecionada(s)`
+              }
+            />
+            <FieldLabel>Guias</FieldLabel>
+            <MultiSelectSearch
+              name="guideIds"
+              endpoint="/guides?isActive=true"
+              placeholder="Selecione os guias próximos"
+              emptyMessage="Nenhum guia disponível"
+              loadingMessage="Carregando guias..."
+              errorDescription="Erro ao carregar guias"
+              selectedLabel={(count) => `${count} guia(s) selecionado(s)`}
+            />
+            <FieldLabel>Produtores</FieldLabel>
+            <MultiSelectSearch
+              name="producerIds"
+              endpoint="/producers?isActive=true"
+              placeholder="Selecione os produtores próximos"
+              emptyMessage="Nenhum produtor disponível"
+              loadingMessage="Carregando produtores..."
+              errorDescription="Erro ao carregar produtores"
+              selectedLabel={(count) =>
+                `${count} produtor(es) selecionado(s)`
+              }
+            />
+            <FieldLabel>Artesãos</FieldLabel>
+            <MultiSelectSearch
+              name="artisanIds"
+              endpoint="/artisans?isActive=true"
+              placeholder="Selecione os artesãos próximos"
+              emptyMessage="Nenhum artesão disponível"
+              loadingMessage="Carregando artesãos..."
+              errorDescription="Erro ao carregar artesãos"
+              selectedLabel={(count) =>
+                `${count} artesão(s) selecionado(s)`
+              }
+            />
           </StepContent>
         </FormStep>
 
