@@ -13,6 +13,7 @@ import {
   FiCalendar,
   FiTool,
   FiMap,
+  FiShield,
   FiGrid,
   FiTag,
 } from "react-icons/fi";
@@ -131,6 +132,13 @@ const MenuHeader: React.FC = () => {
           >
             <FiFileText />
             <span>Vagas de Emprego</span>
+          </MenuItem>
+          <MenuItem
+            to="/documentos-legais"
+            className={isActiveRoute("/documentos-legais") ? "active" : ""}
+          >
+            <FiShield />
+            <span>Documentos legais</span>
           </MenuItem>
           <MenuItem
             to="/categorias"
