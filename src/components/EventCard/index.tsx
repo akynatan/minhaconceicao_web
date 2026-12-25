@@ -58,7 +58,10 @@ const EventCard: React.FC<EventCardProps> = ({ event, onToggleStatus }) => {
         <ProducerInfo>
           <InfoItem>
             <FiCalendar size={16} />
-            <span>{formatDate(event.date)}</span>
+            <span>
+              {formatDate(event.date)}
+              {event.endDate ? ` até ${formatDate(event.endDate)}` : ""}
+            </span>
           </InfoItem>
           <InfoItem>
             <FiMapPin size={16} />

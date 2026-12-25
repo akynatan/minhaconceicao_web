@@ -31,6 +31,7 @@ const EditEvent: React.FC = () => {
         setEvent({
           ...data,
           date: toDateTimeLocal(data.date),
+          endDate: toDateTimeLocal(data.endDate ?? undefined),
           categories: data.categories?.map((item) => item.categoryId) || [],
         });
       } catch {

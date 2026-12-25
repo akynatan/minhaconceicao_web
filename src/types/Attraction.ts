@@ -29,6 +29,13 @@ export interface AttractionCategory {
   updatedAt: Date;
 }
 
+export interface AttractionCategoryRelation {
+  id: string;
+  attractionId?: string;
+  categoryId: string;
+  category?: Category;
+}
+
 export interface AttractionSchedule {
   id: string;
   attractionId: string;
@@ -40,7 +47,64 @@ export interface AttractionSchedule {
   updatedAt: Date;
 }
 
-export interface Attraction {
+export type TrailFileType = "kmz" | "kml";
+
+/** [longitude, latitude] ou [longitude, latitude, altitude] (padrão GeoJSON). */
+export type TrailPosition = [number, number] | [number, number, number];
+
+/** [oeste, sul, leste, norte] em graus. */
+export type TrailBbox = [number, number, number, number];
+
+export interface TrailSummary {
+  distanceMeters: number;
+  elevationGainMeters: number | null;
+  trackCount: number;
+  waypointCount: number;
+  pointCount: number;
+  bbox: TrailBbox;
+  start: [number, number];
+}
+
+export type TrailFeature =
+  | {
+      type: "Feature";
+      properties: {
+        kind: "track";
+        name: string | null;
+        distanceMeters: number;
+        elevationGainMeters: number | null;
+      };
+      geometry: { type: "LineString"; coordinates: TrailPosition[] };
+    }
+  | {
+      type: "Feature";
+      properties: { kind: "area"; name: string | null };
+      geometry: { type: "Polygon"; coordinates: TrailPosition[][] };
+    }
+  | {
+      type: "Feature";
+      properties: { kind: "waypoint"; name: string | null };
+      geometry: { type: "Point"; coordinates: TrailPosition };
+    };
+
+export interface TrailGeoJson {
+  type: "FeatureCollection";
+  bbox: TrailBbox;
+  features: TrailFeature[];
+}
+
+/** Campos da trilha (KMZ/KML) devolvidos pela API. Todos opcionais. */
+export interface AttractionTrailFields {
+  trailFile?: string | null;
+  trailFileName?: string | null;
+  trailFileType?: TrailFileType | null;
+  trailFileUrl?: string | null;
+  trailSummary?: TrailSummary | null;
+  trailGeoJson?: TrailGeoJson | null;
+  trailUpdatedAt?: string | null;
+}
+
+export interface Attraction extends AttractionTrailFields {
   id: string;
   name: string;
   description: string;
@@ -61,9 +125,16 @@ export interface Attraction {
   schedules: AttractionSchedule[];
   categoryId: string;
   category: Category;
+  categories?: AttractionCategoryRelation[];
   createdAt: Date;
   updatedAt: Date;
   deletedAt?: Date;
+}
+
+export interface AttractionFormData
+  extends Omit<Attraction, "categories" | "tags"> {
+  categories?: string[];
+  tags?: string[];
 }
 
 export interface CreateAttractionData {
@@ -77,7 +148,7 @@ export interface CreateAttractionData {
   howToArrive: string;
   elevationGain?: number | null;
   tags?: string[];
-  categoryId: string;
+  categoryIds: string[];
 }
 
 export interface UpdateAttractionData extends CreateAttractionData {

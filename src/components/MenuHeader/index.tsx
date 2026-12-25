@@ -14,6 +14,8 @@ import {
   FiTool,
   FiMap,
   FiShield,
+  FiGrid,
+  FiTag,
 } from "react-icons/fi";
 
 import logoImg from "../../assets/logo.png";
@@ -137,6 +139,20 @@ const MenuHeader: React.FC = () => {
           >
             <FiShield />
             <span>Documentos legais</span>
+          </MenuItem>
+          <MenuItem
+            to="/categorias"
+            className={isActiveRoute("/categorias") ? "active" : ""}
+          >
+            <FiGrid />
+            <span>Categorias</span>
+          </MenuItem>
+          <MenuItem
+            to="/tags"
+            className={isActiveRoute("/tags") ? "active" : ""}
+          >
+            <FiTag />
+            <span>Tags</span>
           </MenuItem>
           {user?.role === "admin" && (
             <MenuItem

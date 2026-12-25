@@ -17,8 +17,10 @@ export interface EventCategoryRelation {
 export interface EventItem {
   id: string;
   name: string;
+  slug?: string;
   description: string;
   date: string;
+  endDate?: string | null;
   location: string;
   address: string;
   latitude?: number;
